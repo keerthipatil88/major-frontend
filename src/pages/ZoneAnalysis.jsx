@@ -1,51 +1,39 @@
-import React, { useState } from 'react'
-import { motion } from 'framer-motion'
-import { useDashboardStore } from '../store'
-import { StatsCard } from '../components/cards/Cards'
-import { ZoneComparisonChart, ZoneLoadDistribution } from '../components/charts/Charts'
-import { GlassCard, StatusBadge, ProgressBar } from '../components/shared/StatusBadge'
-import { MapPin, Zap, Activity } from 'lucide-react'
-import { substationStatus } from '../data/mockData'
-
-const ZoneAnalysis: React.FC = () => {
-  const { zones } = useDashboardStore()
-  const [selectedZone, setSelectedZone] = useState(zones[0]?.id || 'north')
-
-  const selectedZoneData = zones.find((z) => z.id === selectedZone)
-
-  const zoneLoadData = zones.map((zone) => ({
-    name: zone.name,
-    load: zone.load,
-    capacity: 100,
-  }))
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.2,
-      },
-    },
-  }
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.4 },
-    },
-  }
-
-  return (
-    <motion.div
-      variants={containerVariants}
-      initial="hidden"
-      animate="visible"
-      className="space-y-6"
-    >
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import { useDashboardStore } from '../store/index.js';
+import { StatsCard } from '../components/cards/Cards.jsx';
+import { ZoneComparisonChart, ZoneLoadDistribution } from '../components/charts/Charts.jsx';
+import { GlassCard, StatusBadge, ProgressBar } from '../components/shared/StatusBadge.jsx';
+import { MapPin, Zap, Activity } from 'lucide-react';
+import { substationStatus } from '../data/mockData.js';
+const ZoneAnalysis = () => {
+    const { zones } = useDashboardStore();
+    const [selectedZone, setSelectedZone] = useState(zones[0]?.id || 'north');
+    const selectedZoneData = zones.find((z) => z.id === selectedZone);
+    const zoneLoadData = zones.map((zone) => ({
+        name: zone.name,
+        load: zone.load,
+        capacity: 100,
+    }));
+    const containerVariants = {
+        hidden: { opacity: 0 },
+        visible: {
+            opacity: 1,
+            transition: {
+                staggerChildren: 0.1,
+                delayChildren: 0.2,
+            },
+        },
+    };
+    const itemVariants = {
+        hidden: { opacity: 0, y: 20 },
+        visible: {
+            opacity: 1,
+            y: 0,
+            transition: { duration: 0.4 },
+        },
+    };
+    return (<motion.div variants={containerVariants} initial="hidden" animate="visible" className="space-y-6">
       {/* Page Title */}
       <motion.div variants={itemVariants}>
         <h1 className="text-4xl font-bold">Zone Analysis</h1>
@@ -55,63 +43,29 @@ const ZoneAnalysis: React.FC = () => {
       {/* Zone Selection */}
       <motion.div variants={itemVariants}>
         <div className="flex flex-wrap gap-2">
-          {zones.map((zone) => (
-            <button
-              key={zone.id}
-              onClick={() => setSelectedZone(zone.id)}
-              className={`px-6 py-3 rounded-lg font-medium transition-all ${
-                selectedZone === zone.id
-                  ? 'glass-hover bg-gradient-to-r from-neon-blue/30 to-neon-cyan/30 border-neon-blue/50'
-                  : 'glass-hover'
-              }`}
-            >
+          {zones.map((zone) => (<button key={zone.id} onClick={() => setSelectedZone(zone.id)} className={`px-6 py-3 rounded-lg font-medium transition-all ${selectedZone === zone.id
+                ? 'glass-hover bg-gradient-to-r from-neon-blue/30 to-neon-cyan/30 border-neon-blue/50'
+                : 'glass-hover'}`}>
               <div className="flex items-center gap-2">
-                <div
-                  className="w-2 h-2 rounded-full"
-                  style={{ backgroundColor: zone.color }}
-                ></div>
+                <div className="w-2 h-2 rounded-full" style={{ backgroundColor: zone.color }}></div>
                 {zone.name}
               </div>
-            </button>
-          ))}
+            </button>))}
         </div>
       </motion.div>
 
       {/* Selected Zone Details */}
-      {selectedZoneData && (
-        <motion.div variants={itemVariants} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <StatsCard
-            title="Zone Load"
-            value={selectedZoneData.load}
-            unit="%"
-            color="neon-blue"
-            icon={<Zap className="w-8 h-8 text-neon-blue" />}
-          />
-          <StatsCard
-            title="Active Nodes"
-            value={selectedZoneData.nodeCount}
-            change={12}
-            color="neon-cyan"
-            icon={<Activity className="w-8 h-8 text-neon-cyan" />}
-          />
-          <StatsCard
-            title="Substations"
-            value={selectedZoneData.substations}
-            color="neon-green"
-          />
-          <StatsCard
-            title="Status"
-            value={selectedZoneData.status}
-            color="neon-orange"
-            icon={<MapPin className="w-8 h-8 text-neon-orange" />}
-          />
-        </motion.div>
-      )}
+      {selectedZoneData && (<motion.div variants={itemVariants} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <StatsCard title="Zone Load" value={selectedZoneData.load} unit="%" color="neon-blue" icon={<Zap className="w-8 h-8 text-neon-blue"/>}/>
+          <StatsCard title="Active Nodes" value={selectedZoneData.nodeCount} change={12} color="neon-cyan" icon={<Activity className="w-8 h-8 text-neon-cyan"/>}/>
+          <StatsCard title="Substations" value={selectedZoneData.substations} color="neon-green"/>
+          <StatsCard title="Status" value={selectedZoneData.status} color="neon-orange" icon={<MapPin className="w-8 h-8 text-neon-orange"/>}/>
+        </motion.div>)}
 
       {/* Charts */}
       <motion.div variants={itemVariants} className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <ZoneComparisonChart data={zoneLoadData} />
-        <ZoneLoadDistribution data={zones.map((z) => ({ name: z.name, load: z.load }))} />
+        <ZoneComparisonChart data={zoneLoadData}/>
+        <ZoneLoadDistribution data={zones.map((z) => ({ name: z.name, load: z.load }))}/>
       </motion.div>
 
       {/* Zone Performance Details */}
@@ -119,29 +73,20 @@ const ZoneAnalysis: React.FC = () => {
         <GlassCard className="p-6">
           <h3 className="text-lg font-bold mb-4">Zone Performance Metrics</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-            {zones.map((zone) => (
-              <motion.div
-                key={zone.id}
-                whileHover={{ y: -4 }}
-                className={`p-4 rounded-lg border ${
-                  selectedZone === zone.id
-                    ? 'border-white/30 bg-white/10'
-                    : 'border-white/10 bg-white/5'
-                } transition-all cursor-pointer`}
-                onClick={() => setSelectedZone(zone.id)}
-              >
+            {zones.map((zone) => (<motion.div key={zone.id} whileHover={{ y: -4 }} className={`p-4 rounded-lg border ${selectedZone === zone.id
+                ? 'border-white/30 bg-white/10'
+                : 'border-white/10 bg-white/5'} transition-all cursor-pointer`} onClick={() => setSelectedZone(zone.id)}>
                 <p className="text-sm text-gray-400 mb-2">{zone.name} Zone</p>
                 <p className="text-2xl font-bold mb-3">{zone.load}%</p>
-                <ProgressBar value={zone.load} statusColor={zone.color} />
+                <ProgressBar value={zone.load} statusColor={zone.color}/>
                 <div className="mt-3 space-y-1 text-xs text-gray-400">
                   <p>Nodes: {zone.nodeCount}</p>
                   <p>Substations: {zone.substations}</p>
                   <p>
-                    <StatusBadge status={zone.status} />
+                    <StatusBadge status={zone.status}/>
                   </p>
                 </div>
-              </motion.div>
-            ))}
+              </motion.div>))}
           </div>
         </GlassCard>
       </motion.div>
@@ -151,13 +96,7 @@ const ZoneAnalysis: React.FC = () => {
         <GlassCard className="p-6">
           <h3 className="text-lg font-bold mb-4">Substation Status by Zone</h3>
           <div className="space-y-4">
-            {substationStatus.map((zoneStat) => (
-              <motion.div
-                key={zoneStat.zone}
-                initial={{ opacity: 0, x: -10 }}
-                animate={{ opacity: 1, x: 0 }}
-                className="p-4 bg-white/5 rounded-lg border border-white/10"
-              >
+            {substationStatus.map((zoneStat) => (<motion.div key={zoneStat.zone} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} className="p-4 bg-white/5 rounded-lg border border-white/10">
                 <div className="flex items-center justify-between mb-3">
                   <h4 className="font-bold">{zoneStat.zone} Zone</h4>
                   <span className="text-sm text-gray-400">{zoneStat.substations} substations</span>
@@ -176,8 +115,7 @@ const ZoneAnalysis: React.FC = () => {
                     <p className="text-lg font-bold text-neon-red">{zoneStat.critical}</p>
                   </div>
                 </div>
-              </motion.div>
-            ))}
+              </motion.div>))}
           </div>
         </GlassCard>
       </motion.div>
@@ -235,8 +173,6 @@ const ZoneAnalysis: React.FC = () => {
           </ul>
         </GlassCard>
       </motion.div>
-    </motion.div>
-  )
-}
-
-export default ZoneAnalysis
+    </motion.div>);
+};
+export default ZoneAnalysis;
